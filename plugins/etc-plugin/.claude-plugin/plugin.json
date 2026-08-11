@@ -1,0 +1,17 @@
+{
+  "name": "etc-plugin",
+  "version": "1.0.0",
+  "description": "Use /etc at the end of a list to ask an agent to check beyond the examples.",
+  "author": {
+    "name": "etc-skill contributors"
+  },
+  "homepage": "https://github.com/henryzd8/etc-skill",
+  "repository": "https://github.com/henryzd8/etc-skill",
+  "license": "MIT",
+  "keywords": [
+    "prompt-engineering",
+    "anchoring",
+    "non-exhaustive",
+    "agent-skills"
+  ]
+}

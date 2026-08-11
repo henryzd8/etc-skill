@@ -1,0 +1,20 @@
+{
+  "name": "etc-skill",
+  "interface": {
+    "displayName": "etc skill"
+  },
+  "plugins": [
+    {
+      "name": "etc-plugin",
+      "source": {
+        "source": "local",
+        "path": "./plugins/etc-plugin"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

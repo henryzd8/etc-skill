@@ -1,0 +1,31 @@
+{
+  "name": "etc-plugin",
+  "version": "1.0.0",
+  "description": "Use /etc at the end of a list to ask an agent to check beyond the examples.",
+  "author": {
+    "name": "etc-skill contributors",
+    "url": "https://github.com/henryzd8"
+  },
+  "homepage": "https://github.com/henryzd8/etc-skill",
+  "repository": "https://github.com/henryzd8/etc-skill",
+  "license": "MIT",
+  "keywords": [
+    "prompt-engineering",
+    "anchoring",
+    "non-exhaustive",
+    "agent-skills"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "/etc",
+    "shortDescription": "Search beyond the examples in a list.",
+    "longDescription": "Treat a list ending in /etc as illustrative, then check the broader category for material omissions.",
+    "developerName": "etc-skill contributors",
+    "category": "Productivity",
+    "capabilities": [],
+    "websiteURL": "https://github.com/henryzd8/etc-skill",
+    "defaultPrompt": [
+      "Check reliability, security, and anything else relevant, /etc"
+    ]
+  }
+}

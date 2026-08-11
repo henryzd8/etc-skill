@@ -1,0 +1,6 @@
+interface:
+  display_name: "etc"
+  short_description: "Search beyond examples in an open-ended list"
+  default_prompt: "Use $etc to check this list and look for material omissions beyond the examples."
+policy:
+  allow_implicit_invocation: true

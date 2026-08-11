@@ -1,0 +1,15 @@
+{
+  "name": "etc-skill",
+  "owner": {
+    "name": "etc-skill contributors",
+    "url": "https://github.com/henryzd8/etc-skill"
+  },
+  "description": "Use /etc at the end of a list to ask an agent to check beyond the examples.",
+  "version": "1.0.0",
+  "plugins": [
+    {
+      "name": "etc-plugin",
+      "source": "./plugins/etc-plugin"
+    }
+  ]
+}
