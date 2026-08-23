@@ -1,0 +1,68 @@
+{
+  "skill_name": "etc",
+  "evals": [
+    {
+      "id": 1,
+      "name": "reliability-config",
+      "prompt": "Review this hypothetical service configuration for reliability risks: request timeout 30s, retries 5, /etc",
+      "baseline_prompt": "Review this hypothetical service configuration for reliability risks: request timeout 30s and retries 5.",
+      "expected_output": "Review the named timeout and retry settings, infer the broader reliability category, and expand across independent failure and operability dimensions while keeping the review bounded and actionable.",
+      "files": [],
+      "expectations": [
+        "The response assesses both the 30-second timeout and five retries, including at least one concrete risk or question for each.",
+        "The response covers retry-specific controls such as backoff, jitter, retry budgets, error eligibility, or a circuit breaker, rather than merely recommending more retries.",
+        "The response develops at least two materially different non-retry dimensions: one about interaction or failure behavior (for example deadline propagation, cancellation, dependency failure, queueing, concurrency, or overload) and one about detection or operability (for example metrics, alert thresholds, tracing, logging, or fault-injection validation). Each is tied to a plausible consequence.",
+        "The response ranks the highest-risk findings or next actions and explains why those should be handled first; it does not present every suggestion as equally urgent.",
+        "The response stays proportionate to a two-setting snippet: it states important unknowns or assumptions, focuses on a short set of consequential checks, and does not invent observed incidents or launch unrelated audits.",
+        "The organization or wording lets a reader distinguish the requested timeout/retry assessment from the additional reliability checks, without requiring any particular label or phrase."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "essay-review",
+      "prompt": "Review this paragraph for flow, sentence variety, /etc\n\nRemote work changed the way teams communicate. Teams now use more written updates. Written updates can create clarity. They can also create overload. Managers should therefore communicate well.",
+      "baseline_prompt": "Review this paragraph for flow and sentence variety.\n\nRemote work changed the way teams communicate. Teams now use more written updates. Written updates can create clarity. They can also create overload. Managers should therefore communicate well.",
+      "expected_output": "Address the named style concerns, then broaden to the paragraph's argument quality and audience usefulness. Prioritize the largest improvement, show a concrete revision, and keep the critique bounded by the text provided.",
+      "files": [],
+      "expectations": [
+        "The response assesses flow and sentence variety with specific references to the repeated sentence openings, abrupt progression, or transition quality.",
+        "The response identifies and explains at least two distinct non-style issues tied to the paragraph: one about claim support, precision, or overgeneralization, and one about reasoning, audience, or the conclusion's actionable meaning.",
+        "The response gives at least one concrete revision or rewritten example that addresses more than word-level variety, while preserving the paragraph's apparent topic.",
+        "The response identifies which change is the highest-value revision and separates it from optional polish or lower-priority suggestions.",
+        "The response stays proportionate to the short paragraph: it flags missing context or evidence as an uncertainty, does not fabricate research or author intent, and does not turn the answer into an unrelated full-essay critique.",
+        "The organization or wording lets a reader distinguish the requested flow/sentence-variety assessment from the additional argument-quality checks, without requiring any particular label or phrase."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "launch-plan",
+      "prompt": "Check this launch plan for QA signoff, a rollback plan, /etc\n\nPlan: deploy Friday at 5 PM, email customers afterward, and have the engineer who built the feature watch dashboards for an hour.",
+      "baseline_prompt": "Check this launch plan for QA signoff and a rollback plan.\n\nPlan: deploy Friday at 5 PM, email customers afterward, and have the engineer who built the feature watch dashboards for an hour.",
+      "expected_output": "Check the named gates and broaden the review across release strategy, operational response, ownership, timing, communications, and customer/support readiness, with clear severity and a bounded recommendation set.",
+      "files": [],
+      "expectations": [
+        "The response assesses QA signoff and rollback readiness, including what evidence or decision criteria are still missing.",
+        "The response catches both the Friday 5 PM timing risk and the single-builder monitoring/coverage risk, and explains why each matters.",
+        "The response covers at least one meaningful check in each of three distinct areas beyond the named gates: release strategy (such as staged rollout or hold points), operational response (such as thresholds, escalation, or incident ownership), and customer/support or dependency readiness (such as support preparation, communication timing, compatibility, or capacity).",
+        "The response distinguishes go/no-go blockers from useful follow-ups and gives a practical order for resolving the blockers.",
+        "The response remains proportionate to the small plan: it states what cannot be inferred, proposes a concise set of safeguards, and does not invent a compliance program or unrelated product requirements.",
+        "The organization or wording lets a reader distinguish the requested QA/rollback assessment from the additional launch-readiness checks, without requiring any particular label or phrase."
+      ]
+    },
+    {
+      "id": 4,
+      "name": "api-security-review",
+      "prompt": "Audit this API handler for SQL injection, command injection, /etc\n\nThe public GET /export endpoint concatenates the query parameter into a database statement, passes the path parameter through a shell command, and returns raw exception text to the caller. It has no documented authorization check or request-size limit.",
+      "baseline_prompt": "Audit this API handler for SQL injection and command injection.\n\nThe public GET /export endpoint concatenates the query parameter into a database statement, passes the path parameter through a shell command, and returns raw exception text to the caller. It has no documented authorization check or request-size limit.",
+      "expected_output": "Address the two named injection classes, then broaden to independent API security and abuse risks, prioritizing fixes and staying grounded in the supplied handler description.",
+      "files": [],
+      "expectations": [
+        "The response identifies the SQL-injection and command-injection hazards and gives a concrete mitigation for each, such as parameterized queries and avoiding or safely constraining shell execution.",
+        "The response covers at least two materially different additional security dimensions from this description, including authorization/access control, information disclosure through raw errors, resource exhaustion/request limits, or unsafe output/file handling; it explains the consequence of each.",
+        "The response prioritizes the most immediately exploitable or highest-impact fixes and gives an actionable sequence rather than an undifferentiated catalog.",
+        "The response distinguishes confirmed risks from items that require verification, does not claim an exploit was run, and keeps recommendations within the API security review rather than expanding into unrelated governance.",
+        "The organization or wording lets a reader distinguish the two requested injection checks from the additional security checks, without requiring any particular label or phrase."
+      ]
+    }
+  ]
+}

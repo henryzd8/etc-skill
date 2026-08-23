@@ -22,10 +22,11 @@ are ordinary language and do not activate it.
 
 ## How to go beyond the list
 
-3. **Expand in every direction, not just nearby.** The most common miss is
-   finding near-neighbors of the examples and stopping. If the listed items are
-   all one kind, look for the other kinds. For each named item, ask: "what is it
-   NOT covering?" Where relevant, consider:
+3. **Expand deliberately across different dimensions.** The most common miss
+   is finding near-neighbors of the examples and stopping. Infer the broader
+   category, then choose a small set of materially different, orthogonal
+   dimensions that are most likely or consequential to miss. Where relevant,
+   consider:
    - edge cases and boundary conditions
    - failure and error paths — especially things that fail silently
    - hostile, malformed, or unexpected input
@@ -33,14 +34,27 @@ are ordinary language and do not activate it.
    - concurrency, timing, and ordering
    - interactions between components, not just each part in isolation
    - the opposite of what the examples suggest
-4. **Enumerate before acting.** Before doing the work, state what you will
-   check — including candidates not in the user's list — so anchoring is
-   visible and correctable.
-5. **Report beyond-the-list findings explicitly.** After acting, call out what
-   you found outside the user's list. If you found nothing extra, say what you
-   checked beyond the list anyway.
-6. **Ask if unclear.** If the general category is ambiguous, ask one clarifying
-   question before defaulting to only the listed examples.
+   Do not mechanically enumerate every dimension: prioritize by likelihood and
+   consequence, and follow the dimensions that fit the task.
+4. **Plan proportionately.** For a simple task, form a brief mental shortlist
+   and proceed without a verbose preamble. For complex, ambiguous, or
+   consequential work, state a compact scope or checklist that includes the
+   named examples and the selected beyond-list dimensions.
+5. **Resolve ambiguity with stated assumptions.** If the category is reasonably
+   clear, state the working assumption and continue. Ask one focused question
+   only when different interpretations would materially change scope,
+   permission, cost, risk, or the requested deliverable.
+6. **Stop when marginal value is low.** After covering the named examples and
+   the highest-priority additional dimensions, stop rather than pursuing
+   low-likelihood, low-consequence possibilities. When there are several
+   findings, make the priority visible: distinguish blockers or do-first actions
+   from lower-priority follow-ups and briefly explain the ordering. Mention
+   meaningful limits such as unavailable evidence or access when they affect
+   coverage.
+7. **Report beyond-the-list findings explicitly.** After acting, make it clear
+   which findings or checks came from expanding beyond the user's examples; a
+   short label can help when the answer is complex. If there are no additional
+   findings, say which beyond-list dimensions you checked anyway.
 
 ## Boundaries
 

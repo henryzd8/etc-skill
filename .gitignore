@@ -9,3 +9,6 @@ __pycache__/
 
 # OS / editor noise
 .DS_Store
+
+# Generated skill evaluation runs
+/etc-workspace/

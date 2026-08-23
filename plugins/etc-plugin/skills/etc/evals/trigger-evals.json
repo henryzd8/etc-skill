@@ -1,0 +1,142 @@
+[
+  {
+    "query": "Review the service for timeout handling, retry behavior, /etc",
+    "should_trigger": true,
+    "reason": "An open-ended list ends with the explicit marker."
+  },
+  {
+    "query": "Look over this launch plan for QA signoff, rollback, comms, /etc",
+    "should_trigger": true,
+    "reason": "The named launch checks are examples of a broader category."
+  },
+  {
+    "query": "Can you edit this essay for flow, sentence variety, /etc",
+    "should_trigger": true,
+    "reason": "The marker requests broader essay-quality review."
+  },
+  {
+    "query": "Audit this API for SQL injection, command injection, /etc",
+    "should_trigger": true,
+    "reason": "The marker requests vulnerability classes beyond the examples."
+  },
+  {
+    "query": "In the attached budget, check duplicate vendors, missing cost centers, weird dates, /etc",
+    "should_trigger": true,
+    "reason": "The marker expands the data-quality category."
+  },
+  {
+    "query": "Before release, verify tests, docs, version numbers, /etc",
+    "should_trigger": true,
+    "reason": "The marker expands the release-readiness checklist."
+  },
+  {
+    "query": "Research whether this idea is useful, defensible, easy to explain, /etc",
+    "should_trigger": true,
+    "reason": "The marker asks for additional decision dimensions."
+  },
+  {
+    "query": "Check the onboarding flow on mobile, slow networks, screen readers, /etc",
+    "should_trigger": true,
+    "reason": "The marker expands product-quality coverage beyond the examples."
+  },
+  {
+    "query": "Review this data pipeline for schema drift, replay safety, /etc",
+    "should_trigger": true,
+    "reason": "The explicit marker broadens a technical review beyond two pipeline concerns."
+  },
+  {
+    "query": "Assess this hiring rubric for consistency, accessibility, interview signal, /etc",
+    "should_trigger": true,
+    "reason": "The explicit marker broadens an evaluation across additional quality dimensions."
+  },
+  {
+    "query": "Please check /etc/hosts and tell me whether localhost is configured.",
+    "should_trigger": false,
+    "reason": "This is a Unix path, not a list-ending marker."
+  },
+  {
+    "query": "Compare /etc/nginx/nginx.conf with ./nginx.conf.",
+    "should_trigger": false,
+    "reason": "Both slash forms are file paths."
+  },
+  {
+    "query": "Clean up /etc/hosts, /etc/resolv.conf, and /etc",
+    "should_trigger": false,
+    "reason": "The final token is the Unix directory in a list of filesystem paths, not the marker."
+  },
+  {
+    "query": "Bring pens, paper, etc. to the workshop.",
+    "should_trigger": false,
+    "reason": "Ordinary etc. does not activate the convention."
+  },
+  {
+    "query": "Review the intro, methods, results...",
+    "should_trigger": false,
+    "reason": "An ellipsis is not the explicit marker."
+  },
+  {
+    "query": "Review the metrics, logs, and alerts, etc. before launch.",
+    "should_trigger": false,
+    "reason": "This uses ordinary etc. rather than the slash marker."
+  },
+  {
+    "query": "Check exactly these two things and nothing else: timeout, retries, /etc",
+    "should_trigger": false,
+    "reason": "The explicit exhaustive instruction overrides the marker."
+  },
+  {
+    "query": "The checklist is exactly timeout and retries; do not inspect anything else, /etc",
+    "should_trigger": false,
+    "reason": "The user explicitly limits scope despite placing the marker at the end."
+  },
+  {
+    "query": "The directories are /bin, /usr, and /etc",
+    "should_trigger": false,
+    "reason": "Here /etc is a directory named as a list item."
+  },
+  {
+    "query": "What does /etc mean in Linux?",
+    "should_trigger": false,
+    "reason": "The user is asking about the Unix directory."
+  },
+  {
+    "query": "Use /etc as the route prefix in this example, then write the handler.",
+    "should_trigger": false,
+    "reason": "The token is a literal route prefix, not the list marker."
+  },
+  {
+    "query": "Check authentication /etc authorization for naming consistency.",
+    "should_trigger": false,
+    "reason": "The marker is embedded between terms rather than ending an open-ended list."
+  },
+  {
+    "query": "Review the file called etc in the root directory (/etc).",
+    "should_trigger": false,
+    "reason": "Parenthesized /etc denotes a filesystem location."
+  },
+  {
+    "query": "We support CSV, TSV, JSON, etc; document those four formats.",
+    "should_trigger": false,
+    "reason": "This uses ordinary etc without the slash and then defines an exhaustive scope."
+  },
+  {
+    "query": "Check timeouts and retries. Also, why is Linux configuration stored under /etc?",
+    "should_trigger": false,
+    "reason": "The final token belongs to a separate question about the Unix directory."
+  },
+  {
+    "query": "Check timeout and retries /etc (the configuration directory)",
+    "should_trigger": false,
+    "reason": "The parenthetical makes /etc a literal Unix path rather than an open-ended list marker."
+  },
+  {
+    "query": "Use /etc in the command example; review timeout and retry behavior.",
+    "should_trigger": false,
+    "reason": "The path is mentioned as an implementation detail and the request does not end with the marker."
+  },
+  {
+    "query": "The requested review is timeout, retries, /etc; report only those items.",
+    "should_trigger": false,
+    "reason": "The marker is followed by an explicit instruction to keep the list exhaustive."
+  }
+]

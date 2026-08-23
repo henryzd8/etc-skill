@@ -1,6 +1,6 @@
 {
   "name": "etc-plugin",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Use /etc at the end of a list to ask an agent to check beyond the examples.",
   "author": {
     "name": "etc-skill contributors",

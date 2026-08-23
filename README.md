@@ -74,7 +74,7 @@ folder into its skills directory. For example:
 
 ```bash
 # Codex, user level
-cp -r plugins/etc-plugin/skills/etc ~/.agents/skills/etc
+cp -r plugins/etc-plugin/skills/etc ~/.codex/skills/etc
 
 # Claude Code, user level
 cp -r plugins/etc-plugin/skills/etc ~/.claude/skills/etc
@@ -91,13 +91,21 @@ cp -r plugins/etc-plugin/skills/etc ~/.claude/skills/etc
 │   ├── .codex-plugin/plugin.json             # Codex plugin metadata
 │   └── skills/etc/
 │       ├── SKILL.md                          # portable skill instructions
-│       └── agents/openai.yaml                # Codex skill UI metadata
+│       ├── agents/openai.yaml                 # Codex skill UI metadata
+│       ├── evals/evals.json                   # tracked behavioral eval definitions
+│       ├── evals/trigger-evals.json           # tracked trigger cases
+│       ├── evals/README.md                    # tracked eval instructions
+│       └── scripts/check_skill.py             # tracked deterministic checker
+├── etc-workspace/                             # local generated eval outputs (gitignored)
 ├── LICENSE                                   # MIT
 └── README.md
 ```
 
 The skill folder and its `name: etc` frontmatter match, as required by the
-Agent Skills specification.
+Agent Skills specification. Eval definitions, the checker, and their README
+are repository files intended to be reviewed and shipped. Runs and reports
+written under `etc-workspace/` are local working data and are deliberately
+gitignored; they are not part of the plugin package.
 
 ## Usage notes
 
@@ -114,13 +122,28 @@ Agent Skills specification.
 Before publishing:
 
 ```bash
+python3 plugins/etc-plugin/skills/etc/scripts/check_skill.py
+gh skill publish --dry-run
 python3 -m json.tool .claude-plugin/marketplace.json
 python3 -m json.tool .agents/plugins/marketplace.json
 python3 -m json.tool plugins/etc-plugin/.claude-plugin/plugin.json
 python3 -m json.tool plugins/etc-plugin/.codex-plugin/plugin.json
+git diff --check
 ```
 
-Bump the version in the plugin manifests for each release.
+The checker is also the local test command; run it from the repository root or
+pass the script's full path from elsewhere. `gh skill publish --dry-run`
+validates publication without submitting it. The marketplace files point at
+this repository, so a repository release also includes a normal commit and push
+of the tracked plugin, manifest, documentation, and eval files; generated run
+artifacts are not a build product. Confirm that generated output remains local
+with `git check-ignore -v etc-workspace/` before a release. Bump the version in
+both plugin manifests for a user-visible release.
+
+The skill also includes paired behavioral cases and trigger near-misses under
+`plugins/etc-plugin/skills/etc/evals`. Run marker and baseline prompts in clean,
+separate agent sessions with the same model. Use multiple repetitions before
+treating a coverage difference as stable.
 
 ## License
 
